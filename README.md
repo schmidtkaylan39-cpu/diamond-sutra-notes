@@ -1,6 +1,8 @@
 # 金剛經課程筆記
 
-收錄金剛經課程筆記 PDF，方便線上閱讀與下載。
+收錄金剛經課程筆記 PDF，點開即可直接線上閱讀或下載：
+
+- **線上閱讀網頁**：https://schmidtkaylan39-cpu.github.io/diamond-sutra-notes/
 
 ## 檔案列表
 
