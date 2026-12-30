@@ -7,28 +7,28 @@
   <meta name="description" content="《金剛般若波羅蜜經》完整共學筆記・重點細節 × 白話解讀：第三分複習與第四分〈妙行無住分〉（大字好讀網頁版）。">
   <style>
     :root {
-      --bg: #f6f1e7;
-      --surface: #fffdf9;
-      --surface-soft: #faf5eb;
-      --ink: #272019;
-      --ink-secondary: #5e5246;
-      --accent: #7a5428;
-      --accent-dark: #5c3d1a;
-      --accent-soft: #f2e8d7;
-      --plain-bg: #eef5f2;
-      --plain-border: #bfd6cc;
-      --plain-title: #225447;
-      --detail-bg: #fbf6ec;
-      --detail-border: #e5d5b7;
-      --detail-title: #745021;
-      --sutra-bg: #f8f1e1;
-      --sutra-border: #c9a86a;
-      --practice-bg: #f4eef7;
-      --practice-border: #cbbad6;
-      --practice-title: #543766;
-      --border: #e2d7c5;
-      --shadow: 0 6px 24px rgba(58, 40, 20, 0.06);
-      --font-size: 20px;
+      --bg: #f5f1ea;
+      --surface: #ffffff;
+      --ink: #2c2620;
+      --ink-secondary: #685d52;
+      --brown: #8a5223;
+      --brown-soft: #fdf6ec;
+      --brown-border: #ead7bc;
+      --teal: #1d5e50;
+      --teal-soft: #f0f9f5;
+      --teal-border: #c6e4d8;
+      --charcoal: #3b3228;
+      --gold: #d9b56c;
+      --pill-bg: #efebe1;
+      --pill-hover: #e5dfd1;
+      --sutra-bg: #faf4e8;
+      --sutra-border: #d9b56c;
+      --practice-bg: #f5f0f9;
+      --practice-border: #d0bedd;
+      --practice-color: #5b3b70;
+      --border: #e5ddd0;
+      --shadow: 0 6px 24px rgba(48, 38, 28, 0.06);
+      --font-size: 18px;
     }
 
     html {
@@ -45,8 +45,8 @@
       padding: 0;
       background: var(--bg);
       color: var(--ink);
-      font-family: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", serif;
-      line-height: 1.85;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+      line-height: 1.82;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -55,14 +55,14 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(255, 253, 249, 0.94);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 9px 16px;
     }
 
     .toolbar-inner {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -72,11 +72,10 @@
     }
 
     .toolbar-brand {
-      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--accent);
-      letter-spacing: 0.04em;
+      color: var(--charcoal);
+      letter-spacing: 0.02em;
       white-space: nowrap;
     }
 
@@ -90,7 +89,7 @@
     .ctrl-group {
       display: inline-flex;
       align-items: center;
-      background: var(--surface-soft);
+      background: #f3efe7;
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 2px;
@@ -101,10 +100,10 @@
       border: 0;
       background: transparent;
       color: var(--ink-secondary);
-      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 0.72rem;
+      font-family: inherit;
+      font-size: 0.76rem;
       font-weight: 600;
-      padding: 6px 11px;
+      padding: 5px 11px;
       border-radius: 999px;
       cursor: pointer;
       white-space: nowrap;
@@ -113,136 +112,159 @@
 
     .ctrl-btn:hover {
       color: var(--ink);
-      background: rgba(122, 84, 40, 0.08);
+      background: rgba(44, 38, 32, 0.06);
     }
 
     .ctrl-btn.active {
-      background: var(--accent);
-      color: #fffdf9;
+      background: var(--charcoal);
+      color: #ffffff;
     }
 
     /* Main container */
     .container {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 24px 16px 64px;
+      padding: 26px 16px 72px;
     }
 
-    /* Hero card */
+    /* Dark gradient hero banner matching original PDF */
     .hero {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
+      background: linear-gradient(135deg, #4b3928 0%, #313d34 52%, #1b3b33 100%);
+      color: #ffffff;
+      border-radius: 22px;
+      padding: 38px 34px 34px;
+      box-shadow: 0 12px 32px rgba(30, 38, 32, 0.18);
+      margin-bottom: 22px;
     }
 
     .hero-tag {
       display: inline-block;
-      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid #dfcca9;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #f3ede2;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 999px;
-      padding: 4px 14px;
-      margin-bottom: 14px;
+      padding: 6px 18px;
+      margin-bottom: 18px;
     }
 
     .hero h1 {
-      margin: 0 0 16px;
-      font-size: 1.65rem;
-      line-height: 1.4;
-      color: var(--ink);
+      margin: 0 0 22px;
+      font-size: clamp(1.55rem, 4vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.35;
+      color: #ffffff;
       letter-spacing: 0.02em;
     }
 
     .core-box {
-      background: var(--sutra-bg);
-      border-left: 4px solid var(--sutra-border);
-      border-radius: 0 12px 12px 0;
-      padding: 16px 18px;
-      margin: 18px 0;
+      background: rgba(255, 255, 255, 0.09);
+      border-left: 4px solid var(--gold);
+      border-radius: 0 14px 14px 0;
+      padding: 18px 22px;
       font-size: 0.96rem;
+      line-height: 1.85;
+      color: #f4f1ea;
+    }
+
+    .core-box strong {
+      color: #ffffff;
+    }
+
+    /* Separate legend & TOC card */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
     }
 
     .legend-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 18px;
+      gap: 14px;
+      margin-bottom: 22px;
     }
 
     .legend-item {
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 0.84rem;
-      line-height: 1.6;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 0.86rem;
+      line-height: 1.68;
+      color: #3a322a;
     }
 
     .legend-item.detail {
-      background: var(--detail-bg);
-      border: 1px solid var(--detail-border);
+      background: var(--brown-soft);
+      border: 1px solid var(--brown-border);
     }
 
     .legend-item.plain {
-      background: var(--plain-bg);
-      border: 1px solid var(--plain-border);
+      background: var(--teal-soft);
+      border: 1px solid var(--teal-border);
     }
 
-    .legend-item strong {
-      display: block;
-      margin-bottom: 4px;
-      font-size: 0.88rem;
+    .legend-pill {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      margin-top: 2px;
     }
 
-    /* Table of contents */
-    .toc {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      margin-bottom: 28px;
+    .legend-pill.detail {
+      background: var(--brown);
+    }
+
+    .legend-pill.plain {
+      background: var(--teal);
     }
 
     .toc-title {
-      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.96rem;
       font-weight: 700;
-      color: var(--accent);
+      color: var(--ink);
       margin: 0 0 12px;
-      letter-spacing: 0.04em;
     }
 
     .toc-list {
       list-style: none;
       margin: 0;
       padding: 0;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
     .toc-list a {
-      display: block;
-      padding: 6px 10px;
-      border-radius: 8px;
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
       text-decoration: none;
+      background: var(--pill-bg);
       color: var(--ink);
-      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 0.84rem;
-      line-height: 1.5;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      font-size: 0.86rem;
+      font-weight: 600;
+      line-height: 1.4;
+      transition: background-color 0.15s ease, transform 0.1s ease;
     }
 
     .toc-list a:hover {
-      background: var(--accent-soft);
-      color: var(--accent-dark);
+      background: var(--pill-hover);
+      transform: translateY(-1px);
     }
 
     /* Chapters */
@@ -250,53 +272,58 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 28px 26px;
+      padding: 30px 30px;
       box-shadow: var(--shadow);
       margin-bottom: 24px;
-      scroll-margin-top: 84px;
+      scroll-margin-top: 78px;
     }
 
     .chapter-head {
       display: flex;
       align-items: center;
-      gap: 12px;
-      border-bottom: 2px solid var(--accent-soft);
-      padding-bottom: 14px;
-      margin-bottom: 20px;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #ebe4d8;
     }
 
     .chapter-num {
       flex-shrink: 0;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border-radius: 12px;
-      background: var(--accent);
-      color: #fffdf9;
+      background: linear-gradient(135deg, #5a422b 0%, #21594a 100%);
+      color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
+      box-shadow: 0 4px 12px rgba(33, 89, 74, 0.22);
     }
 
     .chapter-head h2 {
       margin: 0;
       font-size: 1.32rem;
-      line-height: 1.4;
+      font-weight: 800;
+      line-height: 1.38;
       color: var(--ink);
     }
 
     h3 {
       margin: 26px 0 12px;
-      font-size: 1.1rem;
+      padding-top: 18px;
+      border-top: 1px dashed #e1d8c8;
+      font-size: 1.08rem;
+      font-weight: 700;
       line-height: 1.45;
-      color: var(--accent-dark);
-      padding-left: 10px;
-      border-left: 4px solid var(--accent);
+      color: var(--ink);
     }
 
     h3:first-of-type {
-      margin-top: 6px;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px dashed #e1d8c8;
     }
 
     p {
@@ -309,70 +336,81 @@
 
     ul, ol {
       margin: 8px 0 12px;
-      padding-left: 1.3em;
+      padding-left: 1.35em;
     }
 
     li {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
     li:last-child {
       margin-bottom: 0;
     }
 
-    /* Callout cards */
+    li::marker {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Callout cards with solid pill badges */
     .card {
-      border-radius: 14px;
-      padding: 16px 18px;
+      border-radius: 16px;
+      padding: 20px 22px;
       margin: 14px 0;
       border: 1px solid var(--border);
     }
 
     .card-label {
-      display: inline-block;
-      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      margin-bottom: 12px;
       letter-spacing: 0.03em;
+      color: #ffffff;
     }
 
     .card-detail {
-      background: var(--detail-bg);
-      border-color: var(--detail-border);
+      background: var(--brown-soft);
+      border-color: var(--brown-border);
+      border-left: 5px solid var(--brown);
     }
 
     .card-detail .card-label {
-      color: var(--detail-title);
+      background: var(--brown);
     }
 
     .card-plain {
-      background: var(--plain-bg);
-      border-color: var(--plain-border);
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+      border-left: 5px solid var(--teal);
     }
 
     .card-plain .card-label {
-      color: var(--plain-title);
+      background: var(--teal);
     }
 
     .card-sutra {
       background: var(--sutra-bg);
       border-color: var(--sutra-border);
-      border-left: 5px solid var(--accent);
+      border-left: 5px solid #a87f35;
     }
 
     .card-sutra .card-label {
-      color: var(--accent-dark);
+      background: #8c6626;
     }
 
     .card-practice {
       background: var(--practice-bg);
       border-color: var(--practice-border);
-      border-left: 5px solid var(--practice-title);
+      border-left: 5px solid var(--practice-color);
     }
 
     .card-practice .card-label {
-      color: var(--practice-title);
+      background: var(--practice-color);
     }
 
     .sutra-line {
@@ -381,31 +419,31 @@
     }
 
     .sutra-line strong {
-      color: var(--accent-dark);
+      color: var(--brown);
     }
 
     .verse {
-      font-size: 1.06rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      color: var(--accent-dark);
+      color: #6d4a18;
       text-align: center;
       padding: 10px 8px;
       letter-spacing: 0.04em;
     }
 
     .note {
-      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
       font-size: 0.84rem;
       color: var(--ink-secondary);
       margin-top: 6px;
     }
 
-    /* Comparison tables (card-friendly on mobile) */
+    /* Color-coded 3-column tables matching original PDF */
     .table-wrap {
-      margin: 14px 0;
+      margin: 16px 0;
       border-radius: 14px;
       overflow: hidden;
       border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(48, 38, 28, 0.04);
     }
 
     table {
@@ -416,19 +454,33 @@
     }
 
     th, td {
-      padding: 14px 14px;
+      padding: 16px 16px;
       text-align: left;
       vertical-align: top;
       border-bottom: 1px solid var(--border);
-      line-height: 1.75;
+      border-right: 1px solid #ede6da;
+      line-height: 1.78;
+    }
+
+    th:last-child, td:last-child {
+      border-right: 0;
     }
 
     th {
-      background: var(--accent-soft);
-      color: var(--accent-dark);
-      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 0.85rem;
+      color: #ffffff;
+      font-size: 0.86rem;
       font-weight: 700;
+      background: var(--charcoal);
+      border-bottom: 0;
+      border-right-color: rgba(255, 255, 255, 0.14);
+    }
+
+    th.col-detail {
+      background: var(--brown);
+    }
+
+    th.col-plain {
+      background: var(--teal);
     }
 
     tr:last-child td {
@@ -437,43 +489,37 @@
 
     td.col-topic {
       font-weight: 700;
-      color: var(--accent-dark);
-      width: 21%;
-      background: #fcf8f0;
+      color: var(--ink);
+      width: 24%;
+      background: #f8f5ef;
     }
 
     td.col-detail {
-      width: 44%;
+      width: 42%;
+      background: #ffffff;
     }
 
     td.col-plain {
-      width: 35%;
-      background: #f5faf8;
+      width: 34%;
+      background: #f2f9f6;
     }
 
     .tag-sub {
       display: block;
-      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--ink-secondary);
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     /* Filter modes */
-    body.mode-detail .card-plain {
-      display: none;
-    }
-
+    body.mode-detail .card-plain,
     body.mode-detail td.col-plain,
     body.mode-detail th.col-plain {
       display: none;
     }
 
-    body.mode-plain .card-detail {
-      display: none;
-    }
-
+    body.mode-plain .card-detail,
     body.mode-plain td.col-detail,
     body.mode-plain th.col-detail {
       display: none;
@@ -483,7 +529,6 @@
     footer {
       text-align: center;
       padding: 20px 12px 0;
-      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
       font-size: 0.8rem;
       color: var(--ink-secondary);
       line-height: 1.7;
@@ -493,21 +538,21 @@
       position: fixed;
       right: 18px;
       bottom: 18px;
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #fffdf9;
+      border: 0;
+      background: linear-gradient(135deg, #5a422b 0%, #1d5e50 100%);
+      color: #ffffff;
       font-size: 1.1rem;
       font-weight: 700;
-      box-shadow: 0 4px 16px rgba(58, 40, 20, 0.22);
+      box-shadow: 0 6px 18px rgba(30, 50, 44, 0.28);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       text-decoration: none;
-      opacity: 0.92;
+      opacity: 0.94;
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
@@ -518,22 +563,27 @@
 
     @media (max-width: 720px) {
       .hero {
-        padding: 22px 18px;
+        padding: 26px 20px 24px;
+        border-radius: 18px;
+      }
+
+      .toc {
+        padding: 20px 18px;
       }
 
       .chapter {
-        padding: 20px 16px;
+        padding: 22px 18px;
       }
 
-      .legend-grid,
-      .toc-list {
+      .legend-grid {
         grid-template-columns: 1fr;
       }
 
-      /* Stack table rows as readable cards on mobile */
+      /* Stack table rows cleanly on mobile */
       .table-wrap {
         border: 0;
         background: transparent;
+        box-shadow: none;
       }
 
       table, thead, tbody, tr, td {
@@ -554,33 +604,43 @@
       }
 
       td {
+        border-right: 0;
         border-bottom: 1px solid var(--border);
-        padding: 12px 14px;
+        padding: 14px 16px;
       }
 
       td.col-topic {
-        background: var(--accent-soft);
+        background: var(--charcoal);
+        color: #ffffff;
         font-size: 0.98rem;
+      }
+
+      td.col-topic .tag-sub {
+        color: #e2dcd0;
       }
 
       td.col-detail::before {
         content: "📌 重點細節";
-        display: block;
-        font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-        font-size: 0.78rem;
+        display: inline-block;
+        background: var(--brown);
+        color: #ffffff;
+        border-radius: 999px;
+        padding: 2px 11px;
+        font-size: 0.74rem;
         font-weight: 700;
-        color: var(--detail-title);
-        margin-bottom: 6px;
+        margin-bottom: 8px;
       }
 
       td.col-plain::before {
         content: "💬 白話解讀";
-        display: block;
-        font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-        font-size: 0.78rem;
+        display: inline-block;
+        background: var(--teal);
+        color: #ffffff;
+        border-radius: 999px;
+        padding: 2px 11px;
+        font-size: 0.74rem;
         font-weight: 700;
-        color: var(--plain-title);
-        margin-bottom: 6px;
+        margin-bottom: 8px;
       }
 
       .toolbar-brand {
@@ -599,10 +659,10 @@
       <div class="toolbar-brand">金剛經共學筆記・大字網頁版</div>
       <div class="toolbar-controls">
         <div class="ctrl-group" role="group" aria-label="字體大小">
-          <button class="ctrl-btn" data-size="18px" type="button">小字</button>
-          <button class="ctrl-btn active" data-size="20px" type="button">大字</button>
-          <button class="ctrl-btn" data-size="23px" type="button">特大</button>
-          <button class="ctrl-btn" data-size="26px" type="button">超大</button>
+          <button class="ctrl-btn" data-size="16px" type="button">小字</button>
+          <button class="ctrl-btn active" data-size="18px" type="button">標準</button>
+          <button class="ctrl-btn" data-size="21px" type="button">大字</button>
+          <button class="ctrl-btn" data-size="24px" type="button">特大</button>
         </div>
         <div class="ctrl-group" role="group" aria-label="內容顯示模式">
           <button class="ctrl-btn active" data-mode="all" type="button">全部</button>
@@ -620,20 +680,20 @@
       <div class="core-box">
         <strong>核心主旨：</strong>學習佛法貴在實修，「思考佔一二分、實修佔八九分」。承接第三分以度生離四相「破我執、降伏妄心」，第四分進一步開示「安住真心」的方法——菩薩修習布施（總攝六度萬行）時，應不住色、聲、香、味、觸、法六塵境界，進一步破除「法執」。唯有心無所住、以無漏為因，才能與清淨法性相應，成就如十方虛空般不可思量的無量福德。
       </div>
-      <div class="legend-grid">
-        <div class="legend-item detail">
-          <strong>📌 重點細節</strong>
-          完整保留經文科判、佛學名相與祖師註解，適合深入複習與對照手冊講義。
-        </div>
-        <div class="legend-item plain">
-          <strong>💬 白話解讀</strong>
-          用最接地氣的生活譬喻與大白話把道理講透，零壓力一看就懂。
-        </div>
-      </div>
     </header>
 
     <nav class="toc" aria-label="本課章節總覽">
-      <p class="toc-title">本課章節總覽</p>
+      <div class="legend-grid">
+        <div class="legend-item detail">
+          <span class="legend-pill detail">📌 重點細節</span>
+          <div>完整保留<strong>經文科判、佛學名相與祖師註解</strong>，適合深入複習與對照手冊講義。</div>
+        </div>
+        <div class="legend-item plain">
+          <span class="legend-pill plain">💬 白話解讀</span>
+          <div>用最接地氣的<strong>生活譬喻與大白話</strong>把道理講透，零壓力一看就懂。</div>
+        </div>
+      </div>
+      <p class="toc-title">本課章節總覽：</p>
       <ul class="toc-list">
         <li><a href="#sec-1">一、第三分複習與聞思修觀行</a></li>
         <li><a href="#sec-2">二、第四分釋題、科判與兩分對照</a></li>
