@@ -3,17 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>金剛經第四分課程筆記｜學員版・大字版</title>
+  <title>《金剛經》課程筆記與白話解析｜第三分複習・第四分〈妙行無住分〉</title>
+  <meta name="description" content="《金剛般若波羅蜜經》完整共學筆記・重點細節 × 白話解讀：第三分複習與第四分〈妙行無住分〉（大字好讀網頁版）。">
   <style>
     :root {
-      --bg: #f6f2ea;
+      --bg: #f6f1e7;
       --surface: #fffdf9;
-      --ink: #2b241d;
-      --muted: #6b5f52;
-      --accent: #7a582e;
-      --accent-hover: #624522;
-      --border: #e3d9c8;
-      --shadow: 0 8px 28px rgba(58, 42, 24, 0.08);
+      --surface-soft: #faf5eb;
+      --ink: #272019;
+      --ink-secondary: #5e5246;
+      --accent: #7a5428;
+      --accent-dark: #5c3d1a;
+      --accent-soft: #f2e8d7;
+      --plain-bg: #eef5f2;
+      --plain-border: #bfd6cc;
+      --plain-title: #225447;
+      --detail-bg: #fbf6ec;
+      --detail-border: #e5d5b7;
+      --detail-title: #745021;
+      --sutra-bg: #f8f1e1;
+      --sutra-border: #c9a86a;
+      --practice-bg: #f4eef7;
+      --practice-border: #cbbad6;
+      --practice-title: #543766;
+      --border: #e2d7c5;
+      --shadow: 0 6px 24px rgba(58, 40, 20, 0.06);
+      --font-size: 20px;
+    }
+
+    html {
+      font-size: var(--font-size);
+      scroll-behavior: smooth;
     }
 
     * {
@@ -26,211 +46,1015 @@
       background: var(--bg);
       color: var(--ink);
       font-family: "Noto Serif TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", serif;
-      line-height: 1.65;
+      line-height: 1.85;
       -webkit-font-smoothing: antialiased;
     }
 
-    .container {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 20px 16px 36px;
+    /* Sticky reading toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
     }
 
-    .header-card {
+    .toolbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .toolbar-brand {
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-group {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .ctrl-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      color: var(--ink);
+      background: rgba(122, 84, 40, 0.08);
+    }
+
+    .ctrl-btn.active {
+      background: var(--accent);
+      color: #fffdf9;
+    }
+
+    /* Main container */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    /* Hero card */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #dfcca9;
+      border-radius: 999px;
+      padding: 4px 14px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: 1.65rem;
+      line-height: 1.4;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .core-box {
+      background: var(--sutra-bg);
+      border-left: 4px solid var(--sutra-border);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 18px;
+      margin: 18px 0;
+      font-size: 0.96rem;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .legend-item {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 0.84rem;
+      line-height: 1.6;
+    }
+
+    .legend-item.detail {
+      background: var(--detail-bg);
+      border: 1px solid var(--detail-border);
+    }
+
+    .legend-item.plain {
+      background: var(--plain-bg);
+      border: 1px solid var(--plain-border);
+    }
+
+    .legend-item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.88rem;
+    }
+
+    /* Table of contents */
+    .toc {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px 24px;
+      padding: 18px 20px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      margin-bottom: 28px;
     }
 
-    .badge {
-      display: inline-block;
+    .toc-title {
       font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--accent);
-      background: #f3ebdd;
-      border: 1px solid #e2d2b5;
-      border-radius: 999px;
-      padding: 4px 12px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      color: var(--accent);
+      margin: 0 0 12px;
+      letter-spacing: 0.04em;
+    }
+
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 16px;
+    }
+
+    .toc-list a {
+      display: block;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-decoration: none;
       color: var(--ink);
-    }
-
-    .subtitle {
-      margin: 0 0 18px;
       font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 1rem;
-      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.5;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .actions {
+    .toc-list a:hover {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+
+    /* Chapters */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+      scroll-margin-top: 84px;
+    }
+
+    .chapter-head {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 12px;
+      border-bottom: 2px solid var(--accent-soft);
+      padding-bottom: 14px;
+      margin-bottom: 20px;
     }
 
-    .btn {
+    .chapter-num {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fffdf9;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      min-height: 50px;
-      padding: 0 22px;
-      border-radius: 10px;
-      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 1.05rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: background-color 0.15s ease, transform 0.1s ease, border-color 0.15s ease;
+      font-weight: 700;
+      font-size: 1.1rem;
     }
 
-    .btn:active {
-      transform: translateY(1px);
+    .chapter-head h2 {
+      margin: 0;
+      font-size: 1.32rem;
+      line-height: 1.4;
+      color: var(--ink);
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #fffdf9;
-      border: 1px solid var(--accent);
+    h3 {
+      margin: 26px 0 12px;
+      font-size: 1.1rem;
+      line-height: 1.45;
+      color: var(--accent-dark);
+      padding-left: 10px;
+      border-left: 4px solid var(--accent);
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
+    h3:first-of-type {
+      margin-top: 6px;
     }
 
-    .btn-secondary {
-      background: var(--surface);
-      color: var(--accent);
-      border: 1.5px solid var(--accent);
+    p {
+      margin: 0 0 12px;
     }
 
-    .btn-secondary:hover {
-      background: #f5eee2;
+    p:last-child {
+      margin-bottom: 0;
     }
 
-    .tip {
-      margin: 14px 0 0;
-      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 0.92rem;
-      color: var(--muted);
+    ul, ol {
+      margin: 8px 0 12px;
+      padding-left: 1.3em;
     }
 
-    .viewer-card {
-      background: var(--surface);
+    li {
+      margin-bottom: 8px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Callout cards */
+    .card {
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 14px 0;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
     }
 
-    .viewer-frame {
-      display: block;
-      width: 100%;
-      height: 80vh;
-      min-height: 600px;
-      border: 0;
-      background: #eae4d8;
-    }
-
-    .fallback {
-      padding: 36px 24px;
-      text-align: center;
+    .card-label {
+      display: inline-block;
       font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.03em;
     }
 
-    .fallback p {
-      margin: 0 0 18px;
-      font-size: 1.05rem;
-      color: var(--muted);
+    .card-detail {
+      background: var(--detail-bg);
+      border-color: var(--detail-border);
     }
 
+    .card-detail .card-label {
+      color: var(--detail-title);
+    }
+
+    .card-plain {
+      background: var(--plain-bg);
+      border-color: var(--plain-border);
+    }
+
+    .card-plain .card-label {
+      color: var(--plain-title);
+    }
+
+    .card-sutra {
+      background: var(--sutra-bg);
+      border-color: var(--sutra-border);
+      border-left: 5px solid var(--accent);
+    }
+
+    .card-sutra .card-label {
+      color: var(--accent-dark);
+    }
+
+    .card-practice {
+      background: var(--practice-bg);
+      border-color: var(--practice-border);
+      border-left: 5px solid var(--practice-title);
+    }
+
+    .card-practice .card-label {
+      color: var(--practice-title);
+    }
+
+    .sutra-line {
+      margin-bottom: 10px;
+      font-size: 0.98rem;
+    }
+
+    .sutra-line strong {
+      color: var(--accent-dark);
+    }
+
+    .verse {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      text-align: center;
+      padding: 10px 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .note {
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      margin-top: 6px;
+    }
+
+    /* Comparison tables (card-friendly on mobile) */
+    .table-wrap {
+      margin: 14px 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 14px 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+      line-height: 1.75;
+    }
+
+    th {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td.col-topic {
+      font-weight: 700;
+      color: var(--accent-dark);
+      width: 21%;
+      background: #fcf8f0;
+    }
+
+    td.col-detail {
+      width: 44%;
+    }
+
+    td.col-plain {
+      width: 35%;
+      background: #f5faf8;
+    }
+
+    .tag-sub {
+      display: block;
+      font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    /* Filter modes */
+    body.mode-detail .card-plain {
+      display: none;
+    }
+
+    body.mode-detail td.col-plain,
+    body.mode-detail th.col-plain {
+      display: none;
+    }
+
+    body.mode-plain .card-detail {
+      display: none;
+    }
+
+    body.mode-plain td.col-detail,
+    body.mode-plain th.col-detail {
+      display: none;
+    }
+
+    /* Footer */
     footer {
       text-align: center;
-      margin-top: 18px;
+      padding: 20px 12px 0;
       font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
-      font-size: 0.88rem;
-      color: var(--muted);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.7;
     }
 
-    @media (max-width: 640px) {
-      .container {
-        padding: 12px 12px 28px;
+    .back-top {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fffdf9;
+      font-size: 1.1rem;
+      font-weight: 700;
+      box-shadow: 0 4px 16px rgba(58, 40, 20, 0.22);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      opacity: 0.92;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .back-top:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        padding: 22px 18px;
       }
 
-      .header-card {
-        padding: 18px 16px;
+      .chapter {
+        padding: 20px 16px;
       }
 
-      .actions {
-        flex-direction: column;
+      .legend-grid,
+      .toc-list {
+        grid-template-columns: 1fr;
       }
 
-      .btn {
-        width: 100%;
+      /* Stack table rows as readable cards on mobile */
+      .table-wrap {
+        border: 0;
+        background: transparent;
       }
 
-      .viewer-frame {
-        height: 68vh;
-        min-height: 460px;
+      table, thead, tbody, tr, td {
+        display: block;
+        width: 100% !important;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody tr {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        margin-bottom: 14px;
+        overflow: hidden;
+      }
+
+      td {
+        border-bottom: 1px solid var(--border);
+        padding: 12px 14px;
+      }
+
+      td.col-topic {
+        background: var(--accent-soft);
+        font-size: 0.98rem;
+      }
+
+      td.col-detail::before {
+        content: "📌 重點細節";
+        display: block;
+        font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--detail-title);
+        margin-bottom: 6px;
+      }
+
+      td.col-plain::before {
+        content: "💬 白話解讀";
+        display: block;
+        font-family: "PingFang TC", "Microsoft JhengHei", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--plain-title);
+        margin-bottom: 6px;
+      }
+
+      .toolbar-brand {
+        display: none;
+      }
+
+      .toolbar-inner {
+        justify-content: center;
       }
     }
   </style>
 </head>
-<body>
-  <main class="container">
-    <section class="header-card">
-      <div class="badge">學員版・大字版</div>
-      <h1>金剛經第四分課程筆記</h1>
-      <p class="subtitle">點選下方按鈕可直接全螢幕閱讀或下載保存 PDF（檔案大小約 1.7 MB）。</p>
-      <div class="actions">
-        <a
-          class="btn btn-primary"
-          href="./%E9%87%91%E5%89%9B%E7%B6%93%E7%AC%AC%E5%9B%9B%E5%88%86%E8%AA%B2%E7%A8%8B%E7%AD%86%E8%A8%98_%E5%AD%B8%E5%93%A1%E7%89%88_%E5%A4%A7%E5%AD%97%E7%89%88.pdf"
-          target="_blank"
-          rel="noopener"
-        >開啟完整 PDF</a>
-        <a
-          class="btn btn-secondary"
-          href="./%E9%87%91%E5%89%9B%E7%B6%93%E7%AC%AC%E5%9B%9B%E5%88%86%E8%AA%B2%E7%A8%8B%E7%AD%86%E8%A8%98_%E5%AD%B8%E5%93%A1%E7%89%88_%E5%A4%A7%E5%AD%97%E7%89%88.pdf"
-          download="金剛經第四分課程筆記_學員版_大字版.pdf"
-        >下載 PDF 檔案</a>
+<body id="top">
+  <div class="toolbar" role="region" aria-label="閱讀設定">
+    <div class="toolbar-inner">
+      <div class="toolbar-brand">金剛經共學筆記・大字網頁版</div>
+      <div class="toolbar-controls">
+        <div class="ctrl-group" role="group" aria-label="字體大小">
+          <button class="ctrl-btn" data-size="18px" type="button">小字</button>
+          <button class="ctrl-btn active" data-size="20px" type="button">大字</button>
+          <button class="ctrl-btn" data-size="23px" type="button">特大</button>
+          <button class="ctrl-btn" data-size="26px" type="button">超大</button>
+        </div>
+        <div class="ctrl-group" role="group" aria-label="內容顯示模式">
+          <button class="ctrl-btn active" data-mode="all" type="button">全部</button>
+          <button class="ctrl-btn" data-mode="detail" type="button">📌 重點</button>
+          <button class="ctrl-btn" data-mode="plain" type="button">💬 白話</button>
+        </div>
       </div>
-      <p class="tip">若使用手機或 LINE 瀏覽無法直接預覽下方畫面，請直接點選「開啟完整 PDF」。</p>
+    </div>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-tag">《金剛般若波羅蜜經》完整共學筆記・重點細節 × 白話解讀</div>
+      <h1>第三分複習與第四分〈妙行無住分〉</h1>
+      <div class="core-box">
+        <strong>核心主旨：</strong>學習佛法貴在實修，「思考佔一二分、實修佔八九分」。承接第三分以度生離四相「破我執、降伏妄心」，第四分進一步開示「安住真心」的方法——菩薩修習布施（總攝六度萬行）時，應不住色、聲、香、味、觸、法六塵境界，進一步破除「法執」。唯有心無所住、以無漏為因，才能與清淨法性相應，成就如十方虛空般不可思量的無量福德。
+      </div>
+      <div class="legend-grid">
+        <div class="legend-item detail">
+          <strong>📌 重點細節</strong>
+          完整保留經文科判、佛學名相與祖師註解，適合深入複習與對照手冊講義。
+        </div>
+        <div class="legend-item plain">
+          <strong>💬 白話解讀</strong>
+          用最接地氣的生活譬喻與大白話把道理講透，零壓力一看就懂。
+        </div>
+      </div>
+    </header>
+
+    <nav class="toc" aria-label="本課章節總覽">
+      <p class="toc-title">本課章節總覽</p>
+      <ul class="toc-list">
+        <li><a href="#sec-1">一、第三分複習與聞思修觀行</a></li>
+        <li><a href="#sec-2">二、第四分釋題、科判與兩分對照</a></li>
+        <li><a href="#sec-3">三、菩薩於法應無所住（二解與二執）</a></li>
+        <li><a href="#sec-4">四、六塵與法塵（生活住相實例）</a></li>
+        <li><a href="#sec-5">五、三種布施總攝六度萬行</a></li>
+        <li><a href="#sec-6">六、為何無住布施福德無量</a></li>
+      </ul>
+    </nav>
+
+    <!-- 一 -->
+    <section class="chapter" id="sec-1">
+      <div class="chapter-head">
+        <span class="chapter-num">一</span>
+        <h2>課前複習：第三分〈大乘正宗分〉與聞思修觀行</h2>
+      </div>
+
+      <h3>1. 第三分核心回顧：降伏妄心（度生離相）</h3>
+      <div class="card card-detail">
+        <div class="card-label">📌 重點細節</div>
+        <ul>
+          <li><strong>普度十類眾生：</strong>依受生方式（胎、卵、濕、化）、色身有無（有色、無色）、念頭有無（有想、無想、非有想非無想）劃分為十類，泛指三界六道一切眾生，皆令入「大乘無餘涅槃」（究竟成佛）。</li>
+          <li><strong>大小乘無餘涅槃之別：</strong>小乘僅斷「見思惑」、了「分段生死」，因緣盡時灰身泯智入偏空涅槃，尚餘塵沙惑、無明惑與「變易生死」；大乘無餘涅槃須「三惑漏盡、二死永亡」，並放下對「涅槃可住」的微細執著，達到「不住涅槃、不住生死」的佛果。</li>
+          <li><strong>「實無眾生得滅度者」兩大理由：</strong>
+            <ol>
+              <li><strong>眾生性空：</strong>眾生乃五蘊（色、受、想、行、識）眾緣和合而生，五蘊皆空，找不到實在不變的「我」。</li>
+              <li><strong>生佛同體：</strong>眾生本具清淨圓滿的佛性；度眾成佛只是彰顯其本有佛性，並非給予新物（迷即眾生，覺即菩提）。</li>
+            </ol>
+          </li>
+          <li><strong>離四相降妄心：</strong>若菩薩執著我相、人相、眾生相、壽者相，便違背眾生性空之理，落入顛倒妄想，妄心未降，即非實教菩薩。</li>
+        </ul>
+      </div>
+
+      <div class="card card-plain">
+        <div class="card-label">💬 白話解讀</div>
+        <p>上一堂課的重點就是「度生離相」：大乘菩薩一方面發願幫宇宙所有眾生都成佛，另一方面心裡清清楚楚——人只是身體加念頭湊起來的，而且每個人本來就有圓滿的佛性，我們只是幫對方把灰塵擦掉，所以別起「我很厲害在度他」的四相執著。</p>
+      </div>
+
+      <h3>2. 聞、思、修的功夫比重：修觀行破除執著，改變命運</h3>
+      <div class="card card-detail">
+        <div class="card-label">📌 重點細節</div>
+        <ul>
+          <li><strong>聞思修入三摩地的功夫分配：</strong>要得到佛法真實受用，須具足聞、思、修三慧：
+            <ul>
+              <li><strong>聞</strong>（聽課、誦經）：花一分力氣。</li>
+              <li><strong>思</strong>（了解義理、反覆思惟）：花一至兩分力氣。</li>
+              <li><strong>修</strong>（日常起觀照、實際落實）：要花八分（八九分）力氣，才是最關鍵的核心。</li>
+            </ul>
+          </li>
+          <li><strong>修觀行破執著的兩步驟：</strong>解決問題前須先發現問題。第一步在日常生活中「覺察」自己有哪些我相、人相、眾生相、壽者相的執著；第二步進一步起「覺照」，以智慧將堅固的執著照破。</li>
+          <li><strong>改變命運的關鍵：</strong>破除對四相的執著，才能真正改變外在的「作為」；作為改變了，生命與命運才能隨之真正改變。</li>
+        </ul>
+      </div>
+
+      <div class="card card-plain">
+        <div class="card-label">💬 白話解讀</div>
+        <p>聽懂道理只佔一兩成，真正下場去練才佔八九成！</p>
+        <p>課堂上師兄分享「公司裁員」與「跑半馬腰傷躺床兩週」的四相覺察都很真實：遇到倒楣事或生病時，內心常會自動演一整套連續劇（「我好慘、爛老闆、別人好幸運、這輩子完了」）。</p>
+        <p>《金剛經》破四相不是要你麻木、裝作不會痛，而是看清楚真相後，把後面多餘的內心戲刪掉、化掉，事來就好好處理。當執念鬆開了，你的做法變冷靜有智慧，命運自然就跟著改寫了。</p>
+      </div>
     </section>
 
-    <section class="viewer-card" aria-label="PDF 預覽">
-      <object
-        class="viewer-frame"
-        data="./%E9%87%91%E5%89%9B%E7%B6%93%E7%AC%AC%E5%9B%9B%E5%88%86%E8%AA%B2%E7%A8%8B%E7%AD%86%E8%A8%98_%E5%AD%B8%E5%93%A1%E7%89%88_%E5%A4%A7%E5%AD%97%E7%89%88.pdf#view=FitH"
-        type="application/pdf"
-      >
-        <div class="fallback">
-          <p>此裝置或瀏覽器不支援內嵌預覽 PDF，請直接開啟或下載閱讀。</p>
-          <a
-            class="btn btn-primary"
-            href="./%E9%87%91%E5%89%9B%E7%B6%93%E7%AC%AC%E5%9B%9B%E5%88%86%E8%AA%B2%E7%A8%8B%E7%AD%86%E8%A8%98_%E5%AD%B8%E5%93%A1%E7%89%88_%E5%A4%A7%E5%AD%97%E7%89%88.pdf"
-            target="_blank"
-            rel="noopener"
-          >開啟完整 PDF</a>
-        </div>
-      </object>
+    <!-- 二 -->
+    <section class="chapter" id="sec-2">
+      <div class="chapter-head">
+        <span class="chapter-num">二</span>
+        <h2>第四分〈妙行無住分〉釋題、科判與兩分對照</h2>
+      </div>
+
+      <div class="card card-sutra">
+        <div class="card-label">經文原文與科判（住心之方）</div>
+        <p class="sutra-line"><strong>【正示其方・標示】：</strong>「復次，須菩提！菩薩於法，應無所住，行於布施，」</p>
+        <p class="sutra-line"><strong>【正示其方・指示】：</strong>「所謂不住色布施，不住聲香味觸法布施。」</p>
+        <p class="sutra-line"><strong>【正示其方・結示】：</strong>「須菩提！菩薩應如是布施，不住於相。」</p>
+        <p class="sutra-line"><strong>【徵釋其義】：</strong>「何以故？若菩薩不住相布施，其福德不可思量。須菩提！於意云何？東方虛空可思量不？」「不也，世尊！」「須菩提！南西北方四維上下虛空可思量不？」「不也，世尊！」「須菩提！菩薩無住相布施，福德亦復如是不可思量。」</p>
+        <p class="sutra-line"><strong>【勸如教住】：</strong>「須菩提！菩薩但應如所教住。」</p>
+      </div>
+
+      <h3>1. 釋題「妙行無住」與「復次」的涵義</h3>
+      <div class="card card-detail">
+        <div class="card-label">📌 重點細節</div>
+        <ul>
+          <li><strong>妙：</strong>意即「不可思議」。唯有與清淨「真心」相應，才稱得上不可思、不可議。</li>
+          <li><strong>行：</strong>指大乘菩薩的修行法門——「布施」（總攝六度萬行）。</li>
+          <li><strong>無住：</strong>無住行施（不執著而行布施）。合起來即稱為〈妙行無住分〉，專講「安住真心的方法」（住心之方）。</li>
+          <li><strong>復次：</strong>即「再者」、「再來」、「再來說」。承接須菩提「云何應住、云何降伏其心」兩問：第三分已講完如何降伏妄心，第四分接著開示如何安住真心。</li>
+        </ul>
+      </div>
+
+      <div class="card card-plain">
+        <div class="card-label">💬 白話解讀</div>
+        <p>「復次」就是佛陀說：「好，剛剛教完怎麼把亂想的妄心壓下來，接下來再來說，怎麼把原本清淨的真心穩穩安住！」只要帶著「不執著」的心去布施行善，就能跟不可思議的真心接軌，所以叫做「妙行無住」。</p>
+      </div>
+
+      <h3>2. 為何「降心約度生，住心約布施」？（通理大師解析）</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>切入角度</th>
+              <th class="col-detail">📌 重點細節（通理大師）</th>
+              <th class="col-plain">💬 白話解讀</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-topic">降伏妄心<span class="tag-sub">（第三分・度生）</span></td>
+              <td class="col-detail">「以度生降心難，逆事難忍故」：世間眾生剛強難調難伏（全球信佛人口僅約 6%～7%，多數對三寶無信仰甚至冷漠不友善），度眾過程逆境重重，心極易生起瞋恚煩惱，故從度生修忍辱切入降伏妄心。</td>
+              <td class="col-plain">逆境最容易讓人發火！你想熱心幫忙，對方還冷漠不領情、給臉色看，這時最考驗你能不能忍住不生氣、降伏妄心。</td>
+            </tr>
+            <tr>
+              <td class="col-topic">安住真心<span class="tag-sub">（第四分・布施）</span></td>
+              <td class="col-detail">「以布施住心難，順境易著故」：布施給予眾生利益，眾生歡喜親近與讚歎；面對順境心易動搖飄飄然。通理大師云：「但有所住，覺心則晦」（心一住著，覺性就被障蔽），故從布施修無住切入安住真心。</td>
+              <td class="col-plain">順境最容易讓人得意忘形！你大方幫忙、人人誇你大好人，心裡一飄飄然被稱讚黏住，原本清醒的真心馬上就迷糊掉了。</td>
+            </tr>
+            <tr>
+              <td class="col-topic">另一理解角度<span class="tag-sub">（大綱 → 細項）</span></td>
+              <td class="col-detail">第三分先從發無上菩提心「度一切眾生」的大方向切入；第四分則落實到度眾的具體細項行門，修習布施及六度萬行，且行六度時皆須心無所住。</td>
+              <td class="col-plain">第三分先講「大目標（普度眾生）」；第四分教你「具體怎麼做（修布施與六度）」，而且做的時候同樣不能執著。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 三 -->
+    <section class="chapter" id="sec-3">
+      <div class="chapter-head">
+        <span class="chapter-num">三</span>
+        <h2>「菩薩於法，應無所住」——法字二解與我法二執</h2>
+      </div>
+
+      <h3>1. 「菩薩於法」之「法」有二解（圓瑛法師《金剛經講義》）</h3>
+      <div class="card card-detail">
+        <div class="card-label">📌 重點細節</div>
+        <ol>
+          <li><strong>眾生心法（能住之心）：</strong>住與無住，關鍵在於這念心。「應」為戒勉之辭（應當），告誡菩薩修布施時心應無所住著。如經文後段所言：「若心有住，即為非住」，心一著相便非安住真心。</li>
+          <li><strong>六塵諸法（所住之境）：</strong>菩薩修布施不出色、聲、香、味、觸、法六塵境界，故應不執著六塵諸法而行布施。</li>
+          <li><strong>二解實為同一件事：</strong>起執著必然同時包含「能住的心（眾生心法）」與「所住的境（六塵諸法）」。四祖道信禪師云：「境緣無好醜，好醜起於心」——外在境界本身不會起執著，起執著的是我們這念心。</li>
+        </ol>
+      </div>
+
+      <div class="card card-plain">
+        <div class="card-label">💬 白話解讀</div>
+        <p>外面的東西（看到的、聽到的、吃到的）自己不會叫你執著，全都是「我們這顆心」在面對外境時自己挑剔、自己黏上去的。所以「於法應無所住」，講的其實是同一件事：不管面對什麼境界，這顆心都不要黏住！</p>
+      </div>
+
+      <h3>2. 「住」就是執著：由粗入細破「我執」與「法執」</h3>
+      <p>道源長老於《金剛經講錄》指出：「住」即是住著、執著，對一切法皆不應起執著。執著分為「我執」與「法執」兩種（我法二執），是九界眾生輪迴分段生死與變易生死的根本原因，破除須由粗入細：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>執著類型</th>
+              <th class="col-detail">📌 重點細節（道源長老、圓瑛法師）</th>
+              <th class="col-plain">💬 白話解讀</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-topic">我執（較粗）<span class="tag-sub">第三分所破</span></td>
+              <td class="col-detail">「度生離四相，破我執」：認定有一實在不變的「我」，必同時具足我相（內心主宰）、人相（外色形體）、眾生相（心色和合）、壽者相（空間與時間相續）。破除四相即破我執、降伏妄心。</td>
+              <td class="col-plain">先把「處處以我為中心」這種最粗重、最明顯的毛病破掉——看清並沒有一個永遠不變的「我」，妄想就能先降下來。</td>
+            </tr>
+            <tr>
+              <td class="col-topic">法執（較細）<span class="tag-sub">第四分所破</span></td>
+              <td class="col-detail">「不住六塵布施，破法執」：妄心雖降，若仍將外在色、聲、香、味、觸、法六塵境界當成實有而執著，真心依然未能安住；故第四分進一步透過無住布施破除法執。</td>
+              <td class="col-plain">放下「我」之後，還有更細微的毛病：把外在的人事物、好壞美醜當真。第四分就是教你連這些外在境界也一起放下，真心才能真正安住。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 四 -->
+    <section class="chapter" id="sec-4">
+      <div class="chapter-head">
+        <span class="chapter-num">四</span>
+        <h2>認識六塵與「法塵」——日常生活「住相」實例解析</h2>
+      </div>
+
+      <h3>1. 六根對六塵，什麼是「法塵」？</h3>
+      <div class="card card-detail">
+        <div class="card-label">📌 重點細節</div>
+        <ul>
+          <li><strong>六根對六塵：</strong>我們透過眼、耳、鼻、舌、身、意六根認識世界，所對應的六種外境即色（形色）、聲（聲音）、香（氣味）、味（味道）、觸（粗細滑澀觸覺）、法（法塵）。</li>
+          <li><strong>法塵的定義：</strong>「法塵」是意根所緣的境界，即「前五根接觸前五塵之後，落謝在心中的影子（印象）」。意根對這些印在心中的影子進一步分別好醜、生起善惡諸法並攀緣執取，即稱為法塵。</li>
+        </ul>
+      </div>
+
+      <div class="card card-plain">
+        <div class="card-label">💬 白話解讀</div>
+        <p>什麼叫「法塵」？就是事情過了以後，還印在腦海裡揮之不去的畫面與印象！</p>
+        <ul>
+          <li>看到一位外貌驚為天人的人，回家後還念念不忘搞單相思。</li>
+          <li>吃到一道沒吃過的美食覺得驚為天人，吃完回家還在腦中回味無窮。</li>
+        </ul>
+        <p>這些留在心裡的影子被大腦抓著反覆回想，就是「法塵」。</p>
+      </div>
+
+      <h3>2. 日常生活中「住色、住聲、住法」的具體表現</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>住相類型</th>
+              <th class="col-detail">📌 重點細節</th>
+              <th class="col-plain">💬 課堂生活實例與白話解讀</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-topic">住色布施</td>
+              <td class="col-detail">執著外相美醜、穿著、身分或態度，因外在形色不同而產生差別對待。</td>
+              <td class="col-plain">長得比較美就對她特別好！例如網路上常見的影片：美女騎摩托車不小心摔車，馬上就有一大堆男眾衝過去搶著幫忙。</td>
+            </tr>
+            <tr>
+              <td class="col-topic">住聲布施</td>
+              <td class="col-detail">執著對方聲音悅耳、語氣好壞或言語是否順耳，而在助人時生起分別或不悅。</td>
+              <td class="col-plain">聲音好聽、會講好聽話就對他比較好！例如去做社區關懷，遇到脾氣古怪、不領情、講難聽話的獨居老人，心裡就起煩惱想說「我來幫你，你還這副態度」。</td>
+            </tr>
+            <tr>
+              <td class="col-topic">住法布施</td>
+              <td class="col-detail">依循過去接觸外境累積的經驗法則，形成主觀印象與想法，並固執堅持己見。</td>
+              <td class="col-plain">死守自己的經驗法則與成見！例如父母認定「要當醫生才有出息」，完全不聽小孩的興趣和想法，硬逼孩子照自己想好的路走。</td>
+            </tr>
+            <tr>
+              <td class="col-topic">住色修忍辱<span class="tag-sub">（推展至六度）</span></td>
+              <td class="col-detail">面對衝突逆境時，不是真心修忍心不動，而是看對方外相強弱決定態度。</td>
+              <td class="col-plain">行車糾紛的爆笑實例：前面司機氣沖沖拿球棒下車要理論，結果後車司機一下來長得超高大魁梧，他立刻把球棒丟進樹叢、九十度鞠躬道歉落跑；換成弱小的人就兇巴巴，這就是看外相修忍辱！</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 五 -->
+    <section class="chapter" id="sec-5">
+      <div class="chapter-head">
+        <span class="chapter-num">五</span>
+        <h2>「行於布施」——三種布施總攝菩薩六度萬行</h2>
+      </div>
+
+      <div class="card card-detail">
+        <div class="card-label">📌 重點細節</div>
+        <p><strong>菩薩為何要布施？</strong>發無上菩提心欲成佛道，在因位中必行菩薩行——須在利他中完成自利、在覺他中完成自覺，無法離開眾生修行。先有實際去布施，才談得上布施時是否住著六塵。佛陀在此單提「布施」，是因為布施一法即總攝菩薩六度萬行（道源長老引彌勒菩薩開示）。</p>
+      </div>
+
+      <div class="card card-sutra">
+        <div class="card-label">彌勒菩薩偈頌（三施攝六度）</div>
+        <div class="verse">「資生無畏法，檀義攝於六，此中一二三，是名修行住。」</div>
+        <p class="note">註：「檀」即梵文「檀那」，意為布施；「此中一二三」指三種布施依序含攝一、二、三種波羅蜜，合為六度。</p>
+      </div>
+
+      <h3>1. 資生施（財布施）➔ 一攝一：布施度</h3>
+      <div class="card card-detail">
+        <div class="card-label">📌 重點細節</div>
+        <p>「資生」即以財物、物質資助眾生生活所需，對應六度中的布施度（道源長老亦指出財布施不離色塵等六塵境界）。</p>
+      </div>
+      <div class="card card-plain">
+        <div class="card-label">💬 白話解讀</div>
+        <p>給資源！用財物或生活物資幫別人解決食衣住行的實際困難。</p>
+      </div>
+
+      <h3>2. 無畏施 ➔ 二攝二：持戒、忍辱</h3>
+      <div class="card card-detail">
+        <div class="card-label">📌 重點細節</div>
+        <p>令眾生免除驚慌與恐怖，須圓滿持戒與忍辱二度：持五戒（不殺生、不偷盜、不邪淫、不妄語）即不去傷害眾生；修忍辱在眾生給予逆境刺激時「忍心不動」，不反擊報復，眾生自然心安無畏。</p>
+      </div>
+      <div class="card card-plain">
+        <div class="card-label">💬 白話解讀</div>
+        <p>給安全感！你守規矩不害人（持戒），別人惹你也不亂發脾氣傷人（忍辱），大家跟你相處完全不用提心吊膽，這就是最棒的無畏布施。</p>
+      </div>
+
+      <h3>3. 法布施 ➔ 三攝三：精進、禪定、智慧</h3>
+      <div class="card card-detail">
+        <div class="card-label">📌 重點細節</div>
+        <p>以佛法真理說法度眾、令破迷開悟，須圓滿精進、禪定、智慧三度：說法必具般若智慧；有慧無定猶如「風中蠟燭」，智慧無法穩固，故須修禪定；欲成就定慧，則必賴精進。</p>
+      </div>
+      <div class="card card-plain">
+        <div class="card-label">💬 白話解讀</div>
+        <p>給方向和智慧！想用好道理開導別人，你自己得先有頭腦（智慧）、內心夠穩不會被風吹倒（禪定），而且肯持續用功不偷懶（精進）。</p>
+      </div>
+
+      <div class="card card-plain">
+        <div class="card-label">💬 總結推展</div>
+        <p>原來「不住色聲香味觸法布施」，意思不只是「捐錢別挑對象」，而是<strong>不住六塵修六度</strong>——舉凡布施、持戒、忍辱、精進、禪定、修智慧，統統都要在心中放下執著與計較！</p>
+      </div>
+    </section>
+
+    <!-- 六 -->
+    <section class="chapter" id="sec-6">
+      <div class="chapter-head">
+        <span class="chapter-num">六</span>
+        <h2>為何「無住布施（無為法）」福德不可思量？</h2>
+      </div>
+
+      <div class="card card-sutra">
+        <div class="card-label">常見疑問：「施既無住，云何有福？」</div>
+        <p>有人擔心：如果布施時把心中的執著全都空掉，會不會變成「因空、果也空」，白做工而沒有福報？佛陀自問自答「何以故」，並舉「東方與十方虛空」為喻，明示不住相布施非但不落空，反能感得如十方虛空般不可思量的無量福德！</p>
+      </div>
+
+      <h3>1. 理由一：無住契合法性，與清淨真心相應（圓瑛法師）</h3>
+      <div class="card card-detail">
+        <div class="card-label">📌 重點細節</div>
+        <ul>
+          <li><strong>無住是人之本性：</strong>《六祖壇經》明示「無念為宗，無相為體，無住為本」，並於〈定慧品〉言「無住者，人之本性」。孟子言性善、荀子言性惡皆屬方便說（方便教人起惡念時覺察照破、回歸良善）；究竟而言，本心本性是不住善、不住惡、不住過去現在未來的「無住」。</li>
+          <li><strong>法性廣大如虛空：</strong>唯有心「無住」，方能與清淨真心（法性／佛性空）相應。這念能聽法的真心無形無相（無男相、女相、出家相、在家相），卻能生萬法、心包太虛、量周沙界，猶如虛空般廣大無邊，故與法性相應的布施「其福轉多」、無量無邊。</li>
+        </ul>
+      </div>
+      <div class="card card-plain">
+        <div class="card-label">💬 白話解讀</div>
+        <p>為什麼「不執著」反而福報最大？因為我們原本那顆清淨真心的出廠設定就是「不黏著任何東西（無住）」。你一放手不計較，頻道瞬間就跟這顆像宇宙虛空一樣寬廣的真心接通了，福德自然變得無量無邊！</p>
+      </div>
+
+      <h3>2. 理由二：無漏為因 vs 有漏為因（通理大師《金剛經新眼疏》）</h3>
+      <div class="card card-detail">
+        <div class="card-label">📌 重點細節</div>
+        <ul>
+          <li><strong>「漏」就是煩惱：</strong>心中有煩惱，功德就會漏失，感召生滅變化與生死輪迴。</li>
+          <li><strong>兩種無明：</strong>
+            <ol>
+              <li><strong>異熟果愚：</strong>不相信因果（善有善報、惡有惡報），因此不怕造惡業。</li>
+              <li><strong>真實義愚：</strong>不了解世間一切有為法皆是「緣起性空」的假有，誤將生滅現象當作實有而執著，即缺乏般若智慧。</li>
+            </ol>
+          </li>
+        </ul>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>法門對照</th>
+              <th class="col-detail">📌 重點細節（因與果）</th>
+              <th class="col-plain">💬 白話解讀與祖師譬喻</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-topic">住相布施<span class="tag-sub">（有為法／有漏因）</span></td>
+              <td class="col-detail">
+                <p>執著有為法為實有，夾雜真實義愚與無明煩惱（有漏為因），所感召者僅為生滅有限的人天小果。</p>
+                <p>永嘉大師云：「住相布施生天福，猶如仰箭射虛空，勢力盡，箭還墜，招得來生不如意。」</p>
+              </td>
+              <td class="col-plain">像往天空射箭！帶著計較、貪名聲的心做好事，換來的福報是會花光的；力氣一用完箭就掉下來，如果享福時又造了惡業，下輩子反而更不如意。</td>
+            </tr>
+            <tr>
+              <td class="col-topic">無住布施<span class="tag-sub">（無為法／無漏因）</span></td>
+              <td class="col-detail">
+                <p>以無漏為因，心無煩惱、與「本不生滅」的自性法性相應，成就無量無邊的清淨福德。</p>
+                <p>《六祖壇經》：「何期自性，本不生滅。」</p>
+                <p>《華嚴經》：「菩提心者猶如虛空，諸妙功德廣無邊故；菩提心者猶如湧泉，生智慧水無窮盡故。」</p>
+                <p>永嘉大師云：「但得本，莫愁末，如淨琉璃含寶月；既能解此如意珠，自利利他終不竭。」</p>
+              </td>
+              <td class="col-plain">像源頭活水與如意寶珠！不執著做好事，直接接通不生不滅的清淨真心（根本）。真心不像存款會花完，而是取之不盡、用之不竭的智慧湧泉；有智慧就能趨吉避凶、人生越來越光明，根本不用擔心沒福報！</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3. 【勸如教住】與日常觀行練習</h3>
+      <div class="card card-detail">
+        <div class="card-label">📌 重點細節</div>
+        <p>佛陀最後叮囑：「須菩提！菩薩但應如所教住。」勉勵行者依佛陀言教，於一切布施與六度行門中不著六塵境界，安住於無住真心。</p>
+      </div>
+
+      <div class="card card-practice">
+        <div class="card-label">📝 日常實修觀行練習（修八分功夫）</div>
+        <p>在日常行善、待人接物、持戒或修忍辱時，試著觀察自己是否落入「住色（看外貌身分）、住聲（挑語氣好聽）、住法（堅持過去成見）」。發現起執著的那一秒，先覺察、再覺照化掉多餘的念頭，把心輕輕帶回清淨無住的當下。</p>
+      </div>
     </section>
 
     <footer>
-      金剛經課程筆記線上閱讀頁
+      《金剛經》學員共學筆記｜第三分複習・第四分〈妙行無住分〉（重點細節 × 白話解讀・大字閱讀網頁版）
     </footer>
   </main>
+
+  <a class="back-top" href="#top" aria-label="回到頂部" title="回到頂部">↑</a>
+
+  <script>
+    (function () {
+      var sizeButtons = document.querySelectorAll("[data-size]");
+      var modeButtons = document.querySelectorAll("[data-mode]");
+      var savedSize = localStorage.getItem("ds-font-size");
+      var savedMode = localStorage.getItem("ds-view-mode");
+
+      function applySize(size) {
+        document.documentElement.style.setProperty("--font-size", size);
+        sizeButtons.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-size") === size);
+        });
+        try { localStorage.setItem("ds-font-size", size); } catch (e) {}
+      }
+
+      function applyMode(mode) {
+        document.body.classList.remove("mode-detail", "mode-plain");
+        if (mode === "detail") document.body.classList.add("mode-detail");
+        if (mode === "plain") document.body.classList.add("mode-plain");
+        modeButtons.forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-mode") === mode);
+        });
+        try { localStorage.setItem("ds-view-mode", mode); } catch (e) {}
+      }
+
+      sizeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applySize(btn.getAttribute("data-size"));
+        });
+      });
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyMode(btn.getAttribute("data-mode"));
+        });
+      });
+
+      if (savedSize) applySize(savedSize);
+      if (savedMode) applyMode(savedMode);
+    })();
+  </script>
 </body>
 </html>
